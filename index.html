@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>청춘빌라 301호 · 콘텐츠 작업실</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#243845;background:#f6f6f0;font:15px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1210px;margin:auto;padding:25px 3% 80px}header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.spread{justify-content:space-between}header{margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1.6px}h2{font-size:19px;letter-spacing:-.7px}b,.num{color:#10695c}.num{font-size:13px;margin-right:9px}small,.hint{color:#576973;font-size:13px}section,details{background:white;border-radius:18px;padding:21px;border:1px solid #dde3df;margin-bottom:16px}button,input,textarea,select{font:inherit;border:1px solid #d5deda;border-radius:9px;padding:9px 11px;color:inherit;background:white;max-width:100%}button{cursor:pointer;font-weight:bold;font-size:14px}button:hover{border-color:#168371;background:#ecfaf6;color:#165e53}button:disabled{opacity:.5;cursor:default}.primary,button.on{background:#126658;color:white;border-color:#126658}button.primary:hover,button.on:hover{background:#194a45;color:white}input:not([type=checkbox]),textarea,select{width:100%;margin-top:4px;min-width:0}textarea{display:block;resize:vertical}input[type=checkbox]{accent-color:#116759;width:16px;height:16px;vertical-align:middle}label{display:block;font-size:14px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:16px;align-items:start}#cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:14px 0}#cards label{text-align:center;border:1px solid #dce2e4;border-radius:13px;padding:9px 4px;cursor:pointer}#cards label:has(:checked){border-color:#138373;box-shadow:0 0 0 1px #138373;background:#eaf7f3}.face{overflow:hidden;width:82px;max-width:100%;aspect-ratio:1;margin:auto auto 4px;border-radius:15px}.face img{width:300%;height:100%;object-fit:fill;mix-blend-mode:multiply}nav{margin:15px 0}nav button{flex:1;white-space:nowrap}.block{margin-top:14px}#out{background:#f7faf9;font-size:14px;line-height:1.8;height:470px;margin:12px 0}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173a37;color:white;padding:10px 20px;border-radius:20px;z-index:3}#toast:empty{display:none}summary{font-weight:bold;cursor:pointer}.item{padding:12px 0;border-bottom:1px solid #e2e9e5;overflow-wrap:anywhere}.item span{flex:1;min-width:100px}#edits article{border-top:1px solid #dee7e3;margin-top:14px;padding-top:10px}#cuts{display:flex;gap:5px;overflow:auto;padding:4px 0}#cuts button{flex-shrink:0;padding:6px 10px}#refs{overflow-wrap:anywhere}#size{font-size:13px;background:#fff0c9;padding:4px 9px;border-radius:9px}
+@media(max-width:900px){#cards{grid-template-columns:repeat(4,1fr)}.work{grid-template-columns:1fr}#out{height:350px}}@media(max-width:520px){section,details{padding:14px}#cards{grid-template-columns:repeat(3,1fr)}nav button{padding:8px 5px;font-size:13px}button{font-size:13px}.grid{gap:8px}}
+</style>
+<main><header><div><b>청춘생활　 /　 청춘빌라 301호</b><h1>콘텐츠 작업실</h1><a style="display:inline-block;color:#126658;font-size:14px;font-weight:700;margin:5px 0 10px;text-underline-offset:4px" href="./prompts.html">고정 프롬프트 열기 ↗</a></div><div class="row"><button id="open">보관함</button><button id="save" class="primary">보관함에 저장</button></div></header>
+<section><div class="row spread"><h2>다른 컴퓨터에서 이어서 편집</h2><div class="row"><button id="sendProject" class="primary">작업 파일 저장</button><button id="loadProject">작업 파일 열기</button><input id="projectFile" type="file" hidden accept=".json"></div></div><p class="hint block">현재 설정과 컷별 장면·대사를 JSON으로 저장합니다. 다른 컴퓨터에서 이 파일을 열고, 수정 후 다시 저장하세요. 자동 동기화되지 않습니다.</p></section>
+<details id="library"><summary>내 보관함 <b id="total"></b></summary><p class="hint">이 브라우저에만 저장됩니다. 다른 기기에서 쓰거나 장기 보관하려면 JSON 파일로 백업하세요.</p><div id="list"></div><div class="row block"><button id="backup">전체 백업</button><button id="restore">백업 불러오기</button><input hidden type="file" id="file" accept=".json"></div></details>
+<section><div class="row spread"><h2><span class="num">01</span>등장인물</h2><div class="row"><button id="friends">친구 5명</button><button id="family">청새 가족</button><button id="clear">선택 해제</button><button id="zip">원화 ZIP 받기</button></div></div><div id="cards"></div><p id="refs" class="hint"></p></section>
+<div class="work"><div><section><h2><span class="num">02</span>에피소드 설정</h2>
+<div class="row block"><small>예시 불러오기</small><button id="wash">첫 빨래</button><button id="visit">부모님 방문</button><button id="gift">첫 월급</button></div>
+<label class="block">소재 또는 장면<textarea id="idea" rows="3" placeholder="예: 청새가 첫 월급으로 부모님께 선물을 드린다"></textarea></label>
+<div class="grid block">
+<label>배경<input id="place" list="places" placeholder="직접 입력 가능"><datalist id="places"></datalist></label><label>규격<select id="ratio"><option>인스타툰 4:5</option><option>릴스·쇼츠 9:16</option><option>유튜브 16:9</option><option>정사각형 1:1</option></select></label>
+<label>장면 수<select id="count"><option value="1">1컷 · 직접 연출</option><option value="4" selected>4컷</option><option value="6">6컷</option><option value="8">8컷</option></select></label><label>영상 한 장면 길이(초)<select id="seconds"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
+<label>제품 연계<select id="brand"><option>없음</option><option>청춘생활</option><option>디트론</option></select></label><label>제품명<input id="product" list="products" placeholder="선택 또는 직접 입력"><datalist id="products"></datalist></label></div>
+<p class="hint block">인물별 표정과 행동은 목록에서 고르거나 직접 입력하세요.</p><div class="block" id="actors"></div></section>
+<details id="edit"><summary>컷별 장면과 대사 다듬기</summary><p class="hint">설정을 바꿔도 직접 쓴 문장은 유지됩니다. 새 줄거리로 바꾸려면 아래에서 초기화하세요.</p><button id="reset" class="block">수정한 컷 초기화</button><div id="edits"></div></details></div>
+<section><div class="row spread"><h2><span class="num">03</span>제작 결과</h2><span id="size"></span></div>
+<nav id="tabs"><button>스토리·대사</button><button>2D 인스타툰</button><button>3D 숏폼</button></nav><div id="cuts"></div>
+<textarea id="out" readonly aria-label="제작 결과"></textarea>
+<div class="row"><button class="primary" id="copy">화면 내용 복사</button><button id="export">전체 TXT 받기</button><button id="jump">컷 편집</button></div>
+<p class="hint block">소재의 키워드와 인물별 설정을 조합한 오프라인 초안입니다. 이미지·영상은 생성 도구에 컷별 프롬프트와 원화를 함께 넣어 제작하세요. 대사는 자막 편집용입니다.</p></section></div>
+<small>청춘생활 페르소나 v1.0 · 가족편 25~40쪽 포함　|　가족편의 나이·직업·경력은 제안 설정입니다.</small></main><div id="toast" role="status"></div>
+<script src="./artwork.js"></script>
+<script src="./characters.js"></script>
+<script>const d={
+  "base": "〈청새의 인생은 처음이라〉 청춘빌라 301호의 한 장면을 만든다. 첨부한 각 인물의 공식 3면도를 외형의 최우선 기준으로 삼는다. 단체 그림은 상대 크기와 분위기만 참고한다. 지정한 인물만 한 명씩 등장시킨다. 시트의 세 방향, 흰 배경, 이름표, 단체 그림의 소품과 효과선을 그대로 복제하지 않는다.\n\n모두 둥근 삼각형에 가까운 커다란 머리와 작은 몸을 가진 꼬마 새다. 정면에서 머리 너비는 몸통보다 넓고 머리 높이는 깃과 발을 제외한 전체의 약 ⅗이다. 목은 드러나지 않는다. 머리 아래쪽에 눈 두 개와 작고 납작한 노란 타원 부리를 모은다. 부리를 다물면 중앙에 짧은 검정 가로선, 양 볼의 연분홍 원, 부리 아래에서 양 볼까지 이어지는 흰 얼굴 패치를 유지한다. 짧고 둥근 날개 한 쌍과 바닥에 붙은 노란 타원 발 한 쌍. 짧은 꼬리는 허리 뒤 중앙에 둔다.\n\n시점에 따라 같은 개체를 회전시킨다. 완전 측면은 가까운 눈 하나와 살짝 돌출된 부리, 후면은 뒤통수와 등만 보인다. 가려진 장식을 반대편으로 옮기지 않는다. 좌우 반전 금지. 감정은 시선, 눈꺼풀, 고개와 날개 각도로 표현한다. 원화에 없는 눈썹, 속눈썹, 치아, 사람 손가락, 긴 다리, 추가 날개나 새 장식을 만들지 않는다. 서로의 색, 깃, 옷, 소품을 섞지 않는다. 별도 요청이 없으면 글자와 말풍선 없이 연출한다.",
+  "modes": [
+    "2D 인스타툰 한 컷. 원화와 같은 굵고 매끈한 검정 윤곽선과 둥근 선 끝, 밝은 파스텔 면 채색. 털 묘사와 강한 명암을 생략한다. 배경은 인물보다 대비를 낮추고, 작은 화면에서도 실루엣과 행동이 읽히게 한다.",
+    "3D 숏폼. 3면도의 정면·측면·후면 실루엣을 모두 만족하는 둥근 입체 형태로 만든다. 부드러운 무광 표면, 은은한 확산광과 접지 그림자. 눈과 볼은 원화처럼 단순하게 유지한다. 실제 깃털이나 유리구슬 눈을 추가하지 않는다. 첫 프레임부터 끝까지 얼굴 간격과 체형, 의상 무늬, 장식의 개수와 부착 위치를 고정한다. 소품과 날개의 접촉을 유지하고 시선 → 행동 → 반응이 대사 없이 읽히게 한다."
+  ],
+  "scene": "시즌 1 입주 직후, 청춘빌라 301호 거실. 빨래 바구니에서 흰 수건 사이에 낀 빨간 양말이 보인다. 청새가 양말을 집어 들고 멈칫한다. 보송이가 옆에 빈 바구니를 놓자 청새가 고개를 끄덕이며 양말을 따로 옮긴다. 눈높이 정면 중경, 청새는 화면 왼쪽, 보송이는 오른쪽. 2D 한 컷은 양말을 옮기는 순간을 담는다.",
+  "end": "나이와 자취 경력은 시즌 1 입주 기준이다. 이후 시점에는 성장 과정을 반영한다. MBTI보다 장면 속 동기와 관계를 우선한다. 소품과 제품은 행동에 필요할 때만 사용한다. 생성 전 인원수, 깃 방향, 얼굴 비율, 옷과 장식, 행동 주체가 각각 원화와 장면 지시에 맞는지 확인한다."
+}, assets=sns301Art;
+d.birds=characters.map(c=>[c.name,c.file,c.appearance,c.persona,c.quote]);
+const $=id=>document.getElementById(id),val=id=>$(id).value, names=d.birds.map(a=>a[0]), fields=['idea','place','ratio','count','seconds','brand','product']
+let ids=[],tab=0,cut=0,over={},timer
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function toast(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=> $('toast').textContent='',3300)}
+const opts=a=>a.map(t=>'<option>'+esc(t)+'</option>').join('')
+$('places').innerHTML=opts(['301호 거실','301호 세탁실','301호 주방','청새의 자취방','고향집 거실','회사','마트','주차장','서울역','카페'])
+$('cards').innerHTML=names.map((n,i)=>'<label><div class="face"><img alt="'+n+'" src="data:image/png;base64,'+assets[i]+'"></div><input type=checkbox id="c'+i+'">'+n+'</label>').join('')
+$('actors').innerHTML=names.map((n,i)=>'<div class="block" id="a'+i+'"><b>'+n+'</b><div class="grid"><input aria-label="'+n+' 표정" id="e'+i+'" list="emo"><input aria-label="'+n+' 행동" id="m'+i+'" list="move"></div></div>').join('')+'<datalist id="emo">'+opts(['자동 표정','기쁨','당황','억울함','감동','뿌듯함','졸림','걱정','놀람','수줍음'])+'</datalist><datalist id="move">'+opts(['자동 행동','청소하기','빨래하기','요리하기','출근하기','운전하기','전화하기','선물 건네기','고개 끄덕이기','쉬기'])+'</datalist>'
+const beats=['도입','기대','변화','반응','시도','전환','해결','여운'], order={1:[0],4:[0,2,6,7],6:[0,1,2,4,6,7],8:[0,1,2,3,4,5,6,7]}
+const topics=[
+[/선물|월급|생일/,'작은 선물 상자를 등 뒤에 숨긴다','포장 리본을 한 번 더 만진다','상자에서 손편지 한 장이 떨어진다','편지 첫 줄을 읽다 멈춘다','접힌 편지를 조심스럽게 편다','손글씨 위로 시선이 머문다','편지를 가슴에 꼭 안는다','빈 상자에 편지를 소중히 넣는다','선물보다 이 한 줄이 더 좋다.'],
+[/방문|집들이|입주|이사|첫 자취/,'현관에서 새 방을 소개한다','정리한 방을 둘러본다','짐 사이에서 커다란 반찬 가방을 발견한다','반찬통을 하나씩 세어 본다','식탁 한쪽을 비운다','마지막 반찬통 아래 쪽지를 발견한다','반찬통을 열어 따뜻한 밥상을 차린다','밥상 앞에서 환하게 웃는다','이렇게 많이 챙겼어?'],
+[/빨래|세탁|양말|물들/,'빨래 바구니를 내려놓는다','새하얀 티를 찾으며 빨래를 꺼낸다','분홍빛으로 물든 흰 티를 들어 올린다','빨간 양말 한 짝을 발견하고 멈칫한다','옷 안쪽 세탁 표시를 펼친다','바구니 두 개를 나란히 놓는다','다음 빨래부터 색깔별로 나눠 담는다','분홍 티를 몸에 대 보고 피식 웃는다','이거 원래 흰색이었는데!'],
+[/세차|자동차|운전|첫 차|주차/,'주차된 차 앞에 선다','차창에 얼굴을 비춰 본다','유리 한가운데 남은 얼룩을 발견한다','보는 각도를 바꿔 얼룩을 확인한다','깨끗한 천을 펼친다','빛을 등지고 유리를 살핀다','남은 물자국을 천으로 닦는다','맑아진 유리에 비친 얼굴을 보고 웃는다','여기 하나 남았네.'],
+[/청소|먼지|정리|집안일/,'청소 도구를 가져온다','말끔해진 바닥을 둘러본다','소파 밑에서 먼지 뭉치가 굴러 나온다','자세를 낮춰 아래를 들여다본다','소파 옆 물건을 옮긴다','먼지 뒤에 숨은 잃어버린 양말을 찾는다','먼지를 치우고 양말을 따로 담는다','양말 한 짝을 들어 보이며 웃는다','너 여기 있었구나!'],
+[/요리|밥|식사|반찬|냉장고|저녁/,'식탁에 빈 그릇을 놓는다','냉장고 안을 들여다본다','한 숟갈씩 남은 반찬통을 발견한다','빈 그릇과 반찬통을 번갈아 본다','넓은 그릇에 밥을 담는다','반찬을 색깔별로 올린다','완성한 비빔밥을 식탁에 놓는다','한입 먹고 만족스레 끄덕인다','이걸 다 합치면 한 끼네!'],
+[/취업|면접|불합격|회사|출근|퇴사/,'휴대전화 알림을 확인한다','답장을 쓰려고 자세를 고친다','쓰던 문장을 지우고 한숨을 쉰다','휴대전화를 내려놓는다','노트에 오늘 한 일을 적는다','첫 줄을 천천히 다시 읽는다','내일 할 일 하나에 동그라미를 친다','노트를 덮고 기지개를 켠다','오늘은 여기까지 해도 되겠지?']]
+const motions=['고개를 번쩍 들고 앞으로 한 걸음 나선다','빠뜨린 것이 없는지 차례로 확인한다','느긋하게 어깨를 내리고 숨을 고른다','메모를 다시 확인하고 고개를 끄덕인다','작은 디테일에 시선이 머물며 미소 짓는다','표정을 살피며 다정하게 날개를 내민다','주변을 살핀 뒤 작게 고개를 끄덕인다']
+const speech=[['일단 내가 해 볼게!','어? 잠깐만…','이번엔 이렇게 해 보자!','나, 조금은 늘었지?'],['잠깐, 순서부터 보자.','하나 빠진 것 같은데?','여기부터 같이 해 보자.','이제 됐다!'],['천천히 해도 되지?','아… 잠깐만.','이쪽이 더 편하네.','이제 좀 쉴까?'],['지난번엔 어땠더라?','한 번만 더 확인해 볼게.','다음에도 기억하게 적어 둘게.','미리 챙겨 두길 잘했어.'],['이 순간, 기억해 두고 싶다.','왠지 처음 생각이 나.','우리답게 해 보자.','오늘 오래 기억날 것 같아.'],['밥은 먹었어?','목소리가 왜 그래? 어디 아픈 거 아니야?','엄마가 도와줄까?','네가 행복하면 됐지.'],['별일 없지?','그래. 알았다.','필요한 거 있으면 말하고.','아빠는 믿는다.']]
+function story(){
+const idea=val('idea').trim(),t=topics.find(a=>a[0].test(idea)),seq=order[val('count')],one=seq.length===1
+return seq.map((k,j)=>{
+let i=ids[j%ids.length],n=names[i],phase=k<2?0:k<4?1:k<7?2:3
+let action=t?t[k+1]:['상황을 마주하고 잠시 멈춘다','기대에 찬 눈으로 한 걸음 다가선다','예상과 다른 점을 눈치채고 고개를 갸웃한다','주변을 한 번 더 살핀다','처음 생각한 방법을 시도한다','잠시 멈춰 다른 방법을 떠올린다','방법을 바꿔 다시 시도한다','결과를 확인하고 안도의 미소를 짓는다'][k]
+let line=k===2&&t?t[9]:speech[i][phase]
+if(t===topics[0]&&[0,5,6].includes(i)){if(i===0&&j===0)line='내가 번 돈으로 처음 사주는 선물이야!';if(i===5)line='네 돈이나 모으지! 근데 예쁘다.';if(i===6)line='뭘 이런 걸 샀어. 잘 쓸게.'}
+if(t===topics[1]&&i===6){action='창문 잠금장치를 살피고 미소 짓는다';line='창문 잘 잠그고.'}
+if(t===topics[1]&&i===5){action='반찬통을 꺼내며 얼굴부터 살핀다';line='밥 굶지 말고! 반찬은 냉장고에 넣어.'}
+if(t===topics[0]&&j>=3)line=speech[i][phase]
+if(t===topics[1]&&i===6&&j>2){action=motions[i];line='그래. 잘 지내고 있구나.'}
+if(t===topics[1]&&i===5&&j>1){action='식탁에 반찬통을 올려놓는다';line='엄마가 좀 도와줄까?'}
+if(t===topics[2]&&k===2&&i===1)line='잠깐, 이거 흰 티였지?'
+if(!one&&k===1&&t!==topics[0]&&t!==topics[1])line=['어디 보자…','어디 한번 볼까?','음…','지난번이랑 같은가?','잠깐, 이거 봐.','어디 좀 보자.','어디 보자.'][i]
+if(k===5)line=['아, 알겠다!','그래, 바로 이거야.','이게 더 낫다.','이제 맞네.','이런 느낌이었어.','그래, 그거야.','됐네.'][i]
+if(k===7&&t===topics[0]&&i===0)line='다음엔 내가 밥도 살게!'
+let focus=one?idea:n+' 중심. '+action+'. '+(k===3||k===5?motions[i]+'.':'')
+if(!one&&k===0&&!t)focus=idea+' — '+focus; if(val('brand')!=='없음'&&(one||k===6))focus+=' '+val('brand')+' '+(val('product').trim()||'생활용품')+'을 생활 소품으로 자연스럽게 배치한다. 제품 표시를 확인하고 효능·사용법이나 로고를 임의로 만들지 않는다.'
+return {title:one?'한 장면':beats[k],scene:over[k]?.scene??focus,line:over[k]?.line??(n+'　“'+line+'”'),k}
+})}
+function render(m=tab,c=cut){
+if(!ids.length||!val('idea').trim())return ''
+let all=story(),secs=+val('seconds'),part=c?[all[c-1]]:all
+let text=[['스토리·대사','2D 인스타툰','3D 숏폼'][m]+'  /  '+val('ratio')+'  /  '+all.length+'컷'+(m===2?' · 총 '+secs*all.length+'초':''),'소재　'+val('idea')+'\n배경　'+(val('place')||'소재에 맞게 유지')+'\n등장　'+ids.map(i=>names[i]).join(', ')]
+if(m)text.push(d.base,d.modes[m],d.end,'각 컷은 별개의 장면으로 제작한다. 배경, 광원, 인물별 의상과 소품 위치를 이어 간다. 아래 대사는 연기 참고용으로 화면에 쓰지 않는다.')
+text.push(ids.map(i=>{let [n,f,l,a]=d.birds[i];return '【'+n+'】 '+[val('e'+i),val('m'+i)].filter(x=>x&&!x.startsWith('자동')).join(' · ')+(m?'\n'+l+'\n'+a:'')}).join('\n'))
+if(!m)text.push('인물별 연기 방향\n'+ids.map(i=>names[i]+'　'+motions[i]).join('\n'));if(!m&&ids.some(i=>i>=5))text.push('가족 연출　부모님은 고향에 살며 전화·택배·방문으로 연결된다. 엄마는 돌봄에서 선택을 믿는 방향으로, 아빠는 행동에서 말로도 애정을 전하는 방향으로 성장한다.')
+text.push(...part.map(a=>{let j=all.indexOf(a);return (j+1)+'컷 · '+a.title+(m===2?'  '+secs*j+'–'+secs*(j+1)+'초':'')+'\n'+(m?['공간이 보이는 전신 구도','눈높이 중경','사건 중심 근접 구도','표정 클로즈업','날개 동작 중심','옆모습 중경','정면 중경','여백 있는 전경'][a.k]+'. ':'')+a.scene+(m===2?' 시선을 먼저 옮긴 뒤 동작을 이어가고 마지막 반응을 잠시 유지한다.':'')+(a.line?'\n'+a.line:'')}))
+return text.join('\n\n')}
+function output(){
+$('out').value=render();$('out').placeholder=ids.length?'소재를 입력해 주세요.':'등장인물을 선택해 주세요.'
+$('size').textContent=val('count')+'컷 · '+val('count')*val('seconds')+'초'
+for(let x of ['copy','export','save','jump','sendProject'])$(x).disabled=!$('out').value
+Array.from($('tabs').children).forEach((b,i)=>b.className=i===tab?'on':'')
+$('cuts').innerHTML=Array.from({length:+val('count')+1},(_,i)=>'<button class="'+(cut===i?'on':'')+'">'+(i?i+'컷':'전체')+'</button>').join('')
+Array.from($('cuts').children).forEach((b,i)=>b.onclick=()=>{cut=i;output()})
+}
+function refresh(){
+ids=names.map((_,i)=>i).filter(i=>$('c'+i).checked)
+names.forEach((_,i)=>$('a'+i).hidden=!ids.includes(i))
+$('refs').textContent=ids.length?'원화 '+ids.length+'장　'+ids.map(i=>d.birds[i][1]).join(' · '):'등장인물을 한 명 이상 선택하세요.'
+$('zip').disabled=!ids.length;$('zip').textContent='원화 ZIP 받기 ('+ids.length+')'
+$('product').disabled=val('brand')==='없음'
+$('products').innerHTML=opts(val('brand')==='청춘생활'?['세탁세제','섬유유연제','주방세제','얼룩제거제']:['차량 관리용품','다목적세정제','습식코팅제'])
+if(cut>+val('count'))cut=0
+output()
+$('edits').innerHTML=ids.length?story().map((a,j)=>'<article><b>'+(j+1)+'컷 · '+a.title+'</b><textarea rows="3" aria-label="장면" data-k="'+a.k+'" data-f="scene">'+esc(a.scene)+'</textarea><textarea rows="2" aria-label="대사" data-k="'+a.k+'" data-f="line">'+esc(a.line)+'</textarea></article>').join(''):''
+}
+$('edits').oninput=e=>{let {k,f}=e.target.dataset;(over[k]??={})[f]=e.target.value;output()}
+function select(a){names.forEach((_,i)=>$('c'+i).checked=a.includes(i));refresh()}
+function sample(i){
+over={};cut=0;names.forEach((_,j)=>{$('e'+j).value='자동 표정';$('m'+j).value='자동 행동'})
+$('idea').value=['청새의 첫 빨래, 흰 티가 분홍색이 됐다','첫 자취방에 부모님이 방문한 날','청새가 첫 월급으로 부모님께 드린 선물'][i]
+$('place').value=['301호 세탁실','청새의 자취방','고향집 거실'][i];$('brand').selectedIndex=0;$('product').value='';$('count').value='4';select(i?[0,5,6]:[0,1])}
+names.forEach((_,i)=>{for(let a of ['e','m'])$(a+i).oninput=refresh;$('c'+i).onchange=refresh})
+fields.forEach(k=>$(k).oninput=()=>{if(k==='brand')$('product').value='';refresh()})
+Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>{tab=i;output()})
+$('friends').onclick=()=>select([0,1,2,3,4]);$('family').onclick=()=>select([0,5,6]);$('clear').onclick=()=>select([])
+;['wash','visit','gift'].forEach((x,i)=>$(x).onclick=()=>{if(!Object.keys(over).length||confirm('수정한 컷을 예시로 바꿀까요?'))sample(i)})
+$('jump').onclick=()=>{$('edit').open=true;$('edit').scrollIntoView()}
+$('reset').onclick=()=>{if(confirm('수정한 장면과 대사를 초기화할까요?')){over={};refresh()}}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(val('out'));toast('복사했습니다')}catch{$('out').select();toast(document.execCommand('copy')?'복사했습니다':'Ctrl+C로 복사하세요')}}
+function download(n,data,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('export').onclick=()=>download('301호_제작안.txt','\ufeff'+[0,1,2].map(i=>render(i,0)).join('\n\n━━━━━━━━━━━━\n\n'))
+const key='sns301:'+location.pathname.replace(/index[.]html$/,'')+':v1';let saved=[]
+try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+function current(){return {ids,tab,cut,over,values:Object.fromEntries([...fields,...names.flatMap((_,i)=>['e'+i,'m'+i])].map(k=>[k,val(k)])),date:new Date().toLocaleString('ko-KR')}}
+function library(){
+$('total').textContent=saved.length+'건'
+$('list').innerHTML=saved.map((a,i)=>'<div class="item row"><span>'+esc(a.values.idea)+'<br><small>'+esc(a.date)+'</small></span><button data-load="'+i+'">열기</button><button data-del="'+i+'">삭제</button></div>').join('')
+}
+function persist(){library();try{localStorage.setItem(key,JSON.stringify(saved));toast('보관함에 반영했습니다')}catch{toast('브라우저 저장이 제한됩니다. 전체 백업을 받아 주세요.')}}
+$('open').onclick=()=>{$('library').open=true;$('library').scrollIntoView()}
+$('save').onclick=()=>{saved.unshift(structuredClone(current()));persist()}
+$('list').onclick=e=>{let {load,del}=e.target.dataset;if(load!=null){openProject(saved[load])}else if(del!=null&&confirm('이 작업을 삭제할까요?')){saved.splice(del,1);persist()}}
+$('backup').onclick=()=>download('301호_보관함.json',JSON.stringify(saved),'application/json')
+$('restore').onclick=()=>$('file').click()
+function validProject(t){
+  return t && Array.isArray(t.ids) && t.ids.length>0 &&
+    t.ids.every(i=>Number.isInteger(i)&&i>=0&&i<names.length) &&
+    [0,1,2].includes(t.tab) && Number.isInteger(t.cut) && t.cut>=0 &&
+    t.values && Object.keys(current().values).every(k=>typeof t.values[k]==='string') &&
+    ['1','4','6','8'].includes(t.values.count) && t.cut<=Number(t.values.count) &&
+    ['ratio','count','seconds','brand'].every(k=>Array.from($(k).options).some(o=>o.value===t.values[k])) &&
+    t.over && typeof t.over==='object' && !Array.isArray(t.over) &&
+    Object.entries(t.over).every(([k,v])=>/^[0-7]$/.test(k)&&v&&typeof v==='object'&&
+      Object.entries(v).every(([field,value])=>['scene','line'].includes(field)&&typeof value==='string'))
+}
+function openProject(t){
+  if(!validProject(t)) throw Error('Invalid project')
+  const a=structuredClone(t)
+  for(const k of Object.keys(current().values)) $(k).value=a.values[k]
+  tab=a.tab;cut=a.cut;over=a.over;select(a.ids)
+  $('library').open=false
+  toast('작업을 불러왔습니다')
+}
+function portableProject(){
+  const project=structuredClone(current())
+  for(const a of story()) project.over[a.k]={scene:a.scene,line:a.line}
+  return {format:'SNS301',version:1,project}
+}
+$('sendProject').onclick=()=>{
+  const stamp=new Date().toISOString().replace(/\D/g,'').slice(0,14)
+  download('SNS301-'+stamp+'.json',JSON.stringify(portableProject(),null,2),'application/json')
+}
+$('loadProject').onclick=()=>$('projectFile').click()
+$('projectFile').onchange=async e=>{
+  try{
+    const file=e.target.files[0]
+    if(!file)return
+    const pkg=JSON.parse(await file.text())
+    if(pkg.format!=='SNS301'||pkg.version!==1||!validProject(pkg.project))throw Error()
+    if(!confirm('현재 화면을 불러온 작업으로 바꿀까요? 저장하지 않은 내용은 사라집니다.'))return
+    openProject(pkg.project)
+    $('edit').open=true
+  }catch{toast('SNS301 작업 파일을 선택하세요. 전체 백업은 보관함에서 열 수 있습니다.')}
+  finally{e.target.value=''}
+}
+$('file').onchange=async e=>{
+  try{
+    const a=JSON.parse(await e.target.files[0].text())
+    if(!Array.isArray(a)||!a.every(validProject))throw Error()
+    saved=a.concat(saved);persist()
+  }catch{toast('보관함 전체 백업 파일을 확인해 주세요.')}
+  finally{e.target.value=''}
+}
+function zipFiles(ids){
+let chunks=[],central=[],offset=0,len=0
+const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)]
+for(let i of ids){
+let bytes=Uint8Array.from(atob(assets[i]),c=>c.charCodeAt(0)),name=new TextEncoder().encode(d.birds[i][1]),crc=-1
+for(let b of bytes){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+let common=[20,0,0,8,0,0,0,0,33,0,...u32(~crc),...u32(bytes.length),...u32(bytes.length),...u16(name.length),0,0]
+let head=new Uint8Array([80,75,3,4,...common,...name]),entry=new Uint8Array([80,75,1,2,20,0,...common,...Array(10).fill(0),...u32(offset),...name])
+chunks.push(head,bytes);central.push(entry);len+=entry.length;offset+=head.length+bytes.length
+}
+return new Blob([...chunks,...central,new Uint8Array([80,75,5,6,0,0,0,0,...u16(ids.length),...u16(ids.length),...u32(len),...u32(offset),0,0])],{type:'application/zip'})}
+$('zip').onclick=()=>{toast('원화를 묶고 있습니다');setTimeout(()=>{download('301호_원화.zip',zipFiles(ids),'application/zip');toast('선택한 원화 다운로드를 요청했습니다')},40)}
+library();sample(0)
+</script></html>

@@ -2,30 +2,30 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#243845;background:#f6f6f0;font:15px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1210px;margin:auto;padding:25px 3% 80px}header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.spread{justify-content:space-between}header{margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1.6px}h2{font-size:19px;letter-spacing:-.7px}b,.num{color:#10695c}.num{font-size:13px;margin-right:9px}small,.hint{color:#576973;font-size:13px}section,details{background:white;border-radius:18px;padding:21px;border:1px solid #dde3df;margin-bottom:16px}button,input,textarea,select{font:inherit;border:1px solid #d5deda;border-radius:9px;padding:9px 11px;color:inherit;background:white;max-width:100%}button{cursor:pointer;font-weight:bold;font-size:14px}button:hover{border-color:#168371;background:#ecfaf6;color:#165e53}button:disabled{opacity:.5;cursor:default}.primary,button.on{background:#126658;color:white;border-color:#126658}button.primary:hover,button.on:hover{background:#194a45;color:white}input:not([type=checkbox]),textarea,select{width:100%;margin-top:4px;min-width:0}textarea{display:block;resize:vertical}input[type=checkbox]{accent-color:#116759;width:16px;height:16px;vertical-align:middle}label{display:block;font-size:14px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:16px;align-items:start}#cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:14px 0}#cards label{text-align:center;border:1px solid #dce2e4;border-radius:13px;padding:9px 4px;cursor:pointer}#cards label:has(:checked){border-color:#138373;box-shadow:0 0 0 1px #138373;background:#eaf7f3}.face{overflow:hidden;width:82px;max-width:100%;aspect-ratio:1;margin:auto auto 4px;border-radius:15px}.face img{width:300%;height:100%;object-fit:fill;mix-blend-mode:normal}nav{margin:15px 0}nav button{flex:1;white-space:nowrap}.block{margin-top:14px}#out{background:#f7faf9;font-size:14px;line-height:1.8;height:470px;margin:12px 0}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173a37;color:white;padding:10px 20px;border-radius:20px;z-index:3}#toast:empty{display:none}summary{font-weight:bold;cursor:pointer}.item{padding:12px 0;border-bottom:1px solid #e2e9e5;overflow-wrap:anywhere}.item span{flex:1;min-width:100px}#edits article{border-top:1px solid #dee7e3;margin-top:14px;padding-top:10px}#cuts{display:flex;gap:5px;overflow:auto;padding:4px 0}#cuts button{flex-shrink:0;padding:6px 10px}#refs{overflow-wrap:anywhere}#size{font-size:13px;background:#fff0c9;padding:4px 9px;border-radius:9px}
 @media(max-width:900px){#cards{grid-template-columns:repeat(4,1fr)}.work{grid-template-columns:1fr}#out{height:350px}}@media(max-width:520px){section,details{padding:14px}#cards{grid-template-columns:repeat(3,1fr)}nav button{padding:8px 5px;font-size:13px}button{font-size:13px}.grid{gap:8px}}
-#strip{display:flex;gap:10px;overflow:auto;margin:14px 0}#strip button{padding:5px;min-width:106px;max-width:132px;flex:1}#strip canvas{width:100%;height:105px;display:block;object-fit:contain}#preview{width:100%;max-height:540px;object-fit:contain;display:block;background:#fafafa;border-radius:12px}#board .work{margin:0;gap:22px}#calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:10px 0}#calendar button{padding:6px 0;font-size:13px}#agenda{max-height:240px;overflow:auto}#catalog button{margin-right:4px}#board label{margin-top:6px}.work>*,.endgrid>*{min-width:0}#feedback{color:#146a56}#board{scroll-margin:15px}@media(max-width:800px){.endgrid{grid-template-columns:1fr}}</style>
-<main><header><div><b>청춘생활　 /　 청춘빌라 301호</b><h1>콘텐츠 작업실</h1><a style="display:inline-block;color:#126658;font-size:14px;font-weight:700;margin:5px 0 10px;text-underline-offset:4px" href="./prompts.html">고정 프롬프트 열기 ↗</a></div><div class="row"><button id="open">보관함</button><button id="save" class="primary">보관함에 저장</button></div></header>
+#strip{display:flex;gap:10px;overflow:auto;margin:14px 0}#strip button{padding:5px;min-width:106px;max-width:132px;flex:1}#strip canvas{width:100%;height:105px;display:block;object-fit:contain}#preview{width:100%;max-height:540px;object-fit:contain;display:block;background:#fafafa;border-radius:12px}#board .work{margin:0;gap:22px}#calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:10px 0}#calendar button{padding:6px 0;font-size:13px}#agenda{max-height:240px;overflow:auto}#catalog button{margin-right:4px}#board label{margin-top:6px}.work>*,.endgrid>*{min-width:0}#feedback{color:#146a56}#board{scroll-margin:15px}@media(max-width:800px){.endgrid{grid-template-columns:1fr}}.switcher{display:grid;grid-template-columns:1fr 1fr;position:sticky;top:6px;z-index:5;gap:5px;margin:0 auto 22px;padding:5px;background:#e2ebe6;border:1px solid #c6dcd4;border-radius:16px;box-shadow:0 4px 14px #183b3012}.switcher a{text-align:center;text-decoration:none;letter-spacing:-.04em;font-weight:700;color:#214e46;padding:13px 3px;border-radius:12px;font-size:clamp(15px,2vw,19px)}.switcher a:hover{background:#fff}.switcher a[aria-current]{background:#106658;color:white;cursor:default}html{scroll-padding-top:92px}#cuts,#strip{position:relative}#cuts{flex-wrap:wrap}#direction{scroll-margin-top:95px}#board{scroll-margin-top:0}.countRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.countRow button{flex:1}#strip{scrollbar-width:thin}</style>
+<main><nav class="switcher" aria-label="청춘생활 메뉴"><a href="./index.html" aria-current="page">콘텐츠 작업실</a><a href="./prompts.html" id="away">고정 프롬프트</a></nav><header><div><b>청춘생활　 /　 청춘빌라 301호</b><h1>콘텐츠 작업실</h1></div><div class="row"><button id="open">보관함</button><button id="save" class="primary">보관함에 저장</button></div></header>
 <section><div class="row spread"><h2>다른 컴퓨터에서 이어서 편집</h2><div class="row"><button id="sendProject" class="primary">작업 파일 저장</button><button id="loadProject">작업 파일 열기</button><input id="projectFile" type="file" hidden accept=".json"></div></div><p class="hint block">현재 설정과 컷별 장면·대사를 JSON으로 저장합니다. 다른 컴퓨터에서 이 파일을 열고, 수정 후 다시 저장하세요. 자동 동기화되지 않습니다.</p></section>
 <details id="library"><summary>내 보관함 <b id="total"></b></summary><p class="hint">이 브라우저에만 저장됩니다. 다른 기기에서 쓰거나 장기 보관하려면 JSON 파일로 백업하세요.</p><div id="list"></div><div class="row block"><button id="backup">전체 백업</button><button id="restore">백업 불러오기</button><input hidden type="file" id="file" accept=".json"></div></details>
 <section><div class="row spread"><h2><span class="num">01</span>등장인물</h2><div class="row"><button id="friends">친구 5명</button><button id="family">청새 가족</button><button id="clear">선택 해제</button><button class="primary" id="clearZip" disabled>투명 PNG ZIP</button><button id="zip">원화 ZIP 받기</button></div></div><div id="cards"></div><p id="refs" class="hint"></p></section>
 <nav class="row"><button id="toBoard">콘티 편집</button><button id="toPost">게시글</button><button id="toCal">캘린더</button></nav><div class="work"><div><section><h2><span class="num">02</span>에피소드 설정</h2>
 <div class="row block"><small>예시 불러오기</small><button id="wash">첫 빨래</button><button id="visit">부모님 방문</button><button id="gift">첫 월급</button></div>
 <label class="block">소재 또는 장면<textarea id="idea" rows="3" placeholder="예: 청새가 첫 월급으로 부모님께 선물을 드린다"></textarea></label>
-<div class="grid block">
+<div class="countRow"><button class="primary" id="plus">＋ 한 컷 추가</button><small>1~30컷 · 마지막에 빈 컷 추가</small></div><div class="grid block">
 <label>배경<input id="place" list="places" placeholder="직접 입력 가능"><datalist id="places"></datalist></label><label>규격<select id="ratio"><option>인스타툰 4:5</option><option>릴스·쇼츠 9:16</option><option>유튜브 16:9</option><option>정사각형 1:1</option></select></label>
-<label>장면 수<select id="count"><option value="1">1컷 · 직접 연출</option><option value="4" selected>4컷</option><option value="6">6컷</option><option value="8">8컷</option></select></label><label>영상 한 장면 길이(초)<select id="seconds"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
+<label>컷 수<select id="count"><option value="1">1컷 · 직접 연출</option><option value="2">2컷</option><option value="3">3컷</option><option value="4" selected>4컷</option><option value="5">5컷</option><option value="6">6컷</option><option value="7">7컷</option><option value="8">8컷</option><option value="9">9컷</option><option value="10">10컷</option><option value="11">11컷</option><option value="12">12컷</option><option value="13">13컷</option><option value="14">14컷</option><option value="15">15컷</option><option value="16">16컷</option><option value="17">17컷</option><option value="18">18컷</option><option value="19">19컷</option><option value="20">20컷</option><option value="21">21컷</option><option value="22">22컷</option><option value="23">23컷</option><option value="24">24컷</option><option value="25">25컷</option><option value="26">26컷</option><option value="27">27컷</option><option value="28">28컷</option><option value="29">29컷</option><option value="30">30컷</option></select></label><label>영상 한 장면 길이(초)<select id="seconds"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>
 <label>제품 연계<select id="brand"><option>없음</option><option>청춘생활</option><option>디트론</option></select></label><label>제품명<input id="product" list="products" placeholder="선택 또는 직접 입력"><datalist id="products"></datalist></label></div>
 <p class="hint block">인물별 표정과 행동은 목록에서 고르거나 직접 입력하세요.</p><div class="block" id="actors"></div></section>
 <details><summary>브랜드별 제품 등록</summary><p class="hint">위에서 브랜드와 제품명을 선택하거나 입력한 후 저장하세요. 같은 이름으로 저장하면 정보가 갱신됩니다.</p><label>제품 정보<textarea id="info" rows="2" placeholder="규격, 사용 조건, 주의사항"></textarea></label><label>확인된 홍보 포인트<textarea id="benefit" rows="2"></textarea></label><div class="row block"><button id="register">제품 저장</button><button id="removeProduct">등록 삭제</button></div><div id="catalog"></div></details>
 <details><summary>ChatGPT로 자유 대본 만들기</summary><p class="hint">① 소재와 인물을 정한 뒤 요청문을 복사해 ChatGPT에 붙여 넣으세요. ② 받은 JSON을 아래에 붙여 넣고 적용하세요. 현재 컷별 대사와 장면이 바뀝니다.</p><button id="ask" class="block">대본 요청 복사</button><textarea id="answer" rows="4" placeholder="ChatGPT가 작성한 JSON"></textarea><button id="apply" class="block">대본 적용</button><p id="feedback" role="status"></p></details><details id="edit"><summary>컷별 장면과 대사 다듬기</summary><p class="hint">설정을 바꿔도 직접 쓴 문장은 유지됩니다. 새 줄거리로 바꾸려면 아래에서 초기화하세요.</p><button id="reset" class="block">수정한 컷 초기화</button><div id="edits"></div></details></div>
 <section><div class="row spread"><h2><span class="num">03</span>제작 결과</h2><span id="size"></span></div>
-<nav id="tabs"><button>스토리·대사</button><button>2D 인스타툰</button><button>3D 숏폼</button></nav><div id="cuts"></div>
+<nav id="tabs"><button>스토리·대사</button><button>2D 인스타툰</button><button>3D 숏폼</button></nav><div id="cuts"></div><button id="addResult">＋ 한 컷 추가</button>
 <textarea id="out" readonly aria-label="제작 결과"></textarea>
 <div class="row"><button class="primary" id="copy">화면 내용 복사</button><button id="export">전체 TXT 받기</button><button id="jump">컷 편집</button></div>
 <p class="hint block">소재의 키워드와 인물별 설정을 조합한 오프라인 초안입니다. 이미지·영상은 생성 도구에 컷별 프롬프트와 원화를 함께 넣어 제작하세요. 대사는 자막 편집용입니다.</p></section></div>
-<section id="board"><div class="row spread"><h2><span class="num">04</span>컷별 콘티</h2><button id="sheet">전체 콘티 PNG</button></div>
+<section id="board"><div class="row spread"><h2><span class="num">04</span>컷별 콘티</h2><div class="row"><button id="addPanel" class="primary">＋ 한 컷 추가</button><button id="sheet">전체 콘티 PNG</button></div></div>
 <p class="hint">컷을 눌러 편집하세요. 원화 바깥의 흰 배경을 투명하게 처리해 정면을 배치합니다. 완성 그림을 불러오면 해당 컷의 배경과 인물을 대체합니다.</p>
 <div id="strip"></div><div class="work"><div><canvas id="preview" width="1080" height="1350" aria-label="선택한 컷 미리보기"></canvas><div class="row block"><button id="png" class="primary">한 컷 PNG</button><button id="loadArt">그림 불러오기</button><button id="noArt">원화로 복원</button><input id="artFile" hidden type="file" accept="image/jpeg,image/png,image/webp"></div></div>
-<div><div class="row spread"><b id="focusTitle"></b><button id="askArt">이 컷의 이미지 요청 복사</button></div><label>장면<textarea id="direction" rows="3"></textarea></label>
+<div><div class="row spread"><b id="focusTitle"></b><button id="askArt">이 컷의 이미지 요청 복사</button></div><label>장면<textarea id="direction" placeholder="이 컷에 담을 장면을 입력하세요" rows="3"></textarea></label>
 <div class="grid block"><label>중심 인물<select id="star"></select></label><label>구도<select id="frame"><option>함께</option><option>한 명</option><option>얼굴 가까이</option></select></label></div>
 <label class="block">말풍선 · 비우면 숨김<textarea id="bubble" rows="2"></textarea></label>
 <div class="grid block"><label>말풍선 위치<select id="side"><option>가운데</option><option>왼쪽</option><option>오른쪽</option></select></label><label>효과음<input id="sfx" placeholder="예) 두근" maxlength="16"></label></div>
@@ -67,10 +67,10 @@ const topics=[
 const motions=['고개를 번쩍 들고 앞으로 한 걸음 나선다','빠뜨린 것이 없는지 차례로 확인한다','느긋하게 어깨를 내리고 숨을 고른다','메모를 다시 확인하고 고개를 끄덕인다','작은 디테일에 시선이 머물며 미소 짓는다','표정을 살피며 다정하게 날개를 내민다','주변을 살핀 뒤 작게 고개를 끄덕인다']
 const speech=[['일단 내가 해 볼게!','어? 잠깐만…','이번엔 이렇게 해 보자!','나, 조금은 늘었지?'],['잠깐, 순서부터 보자.','하나 빠진 것 같은데?','여기부터 같이 해 보자.','이제 됐다!'],['천천히 해도 되지?','아… 잠깐만.','이쪽이 더 편하네.','이제 좀 쉴까?'],['지난번엔 어땠더라?','한 번만 더 확인해 볼게.','다음에도 기억하게 적어 둘게.','미리 챙겨 두길 잘했어.'],['이 순간, 기억해 두고 싶다.','왠지 처음 생각이 나.','우리답게 해 보자.','오늘 오래 기억날 것 같아.'],['밥은 먹었어?','목소리가 왜 그래? 어디 아픈 거 아니야?','엄마가 도와줄까?','네가 행복하면 됐지.'],['별일 없지?','그래. 알았다.','필요한 거 있으면 말하고.','아빠는 믿는다.']]
 function story(){
-const idea=val('idea').trim(),t=topics.find(a=>a[0].test(idea)),seq=order[val('count')],one=seq.length===1
+const idea=val('idea').trim(),t=topics.find(a=>a[0].test(idea)),seq=activeOrder(),one=seq.length===1
 return seq.map((k,j)=>{
 let i=ids[j%ids.length],n=names[i],phase=k<2?0:k<4?1:k<7?2:3
-let action=t?t[k+1]:['상황을 마주하고 잠시 멈춘다','기대에 찬 눈으로 한 걸음 다가선다','예상과 다른 점을 눈치채고 고개를 갸웃한다','주변을 한 번 더 살핀다','처음 생각한 방법을 시도한다','잠시 멈춰 다른 방법을 떠올린다','방법을 바꿔 다시 시도한다','결과를 확인하고 안도의 미소를 짓는다'][k]
+let action=k>=8?motions[i]:t?t[k+1]:['상황을 마주하고 잠시 멈춘다','기대에 찬 눈으로 한 걸음 다가선다','예상과 다른 점을 눈치채고 고개를 갸웃한다','주변을 한 번 더 살핀다','처음 생각한 방법을 시도한다','잠시 멈춰 다른 방법을 떠올린다','방법을 바꿔 다시 시도한다','결과를 확인하고 안도의 미소를 짓는다'][k]
 let line=k===2&&t?t[9]:speech[i][phase]
 if(t===topics[0]&&[0,5,6].includes(i)){if(i===0&&j===0)line='내가 번 돈으로 처음 사주는 선물이야!';if(i===5)line='네 돈이나 모으지! 근데 예쁘다.';if(i===6)line='뭘 이런 걸 샀어. 잘 쓸게.'}
 if(t===topics[1]&&i===6){action='창문 잠금장치를 살피고 미소 짓는다';line='창문 잘 잠그고.'}
@@ -84,7 +84,7 @@ if(k===5)line=['아, 알겠다!','그래, 바로 이거야.','이게 더 낫다.
 if(k===7&&t===topics[0]&&i===0)line='다음엔 내가 밥도 살게!'
 let focus=one?idea:n+' 중심. '+action+'. '+(k===3||k===5?motions[i]+'.':'')
 if(!one&&k===0&&!t)focus=idea+' — '+focus; if(val('brand')!=='없음'&&(one||k===6))focus+=' '+val('brand')+' '+(val('product').trim()||'생활용품')+'을 생활 소품으로 자연스럽게 배치한다. 제품 표시를 확인하고 효능·사용법이나 로고를 임의로 만들지 않는다.'
-return {title:one?'한 장면':beats[k],scene:over[k]?.scene??focus,line:over[k]?.line??(n+'　“'+line+'”'),k}
+return {title:one?'한 장면':beats[k]||'추가 장면',scene:over[k]?.scene??focus,line:over[k]?.line??(n+'　“'+line+'”'),k}
 })}
 function render(m=tab,c=cut){
 if(!ids.length||!val('idea').trim())return ''
@@ -93,9 +93,10 @@ let text=[['스토리·대사','2D 인스타툰','3D 숏폼'][m]+'  /  '+val('ra
 if(prod())text.push('제품 참고 · '+prod()+' (등록 범위 안에서만 표현)');if(m)text.push(d.base,d.modes[m],d.end,'각 컷은 별개의 장면으로 제작한다. 배경, 광원, 인물별 의상과 소품 위치를 이어 간다. 아래 대사는 연기 참고용으로 화면에 쓰지 않는다.')
 text.push(ids.map(i=>{let [n,f,l,a]=d.birds[i];return '【'+n+'】 '+[val('e'+i),val('m'+i)].filter(x=>x&&!x.startsWith('자동')).join(' · ')+(m?'\n'+l+'\n'+a:'')}).join('\n'))
 if(!m)text.push('인물별 연기 방향\n'+ids.map(i=>names[i]+'　'+motions[i]).join('\n'));if(!m&&ids.some(i=>i>=5))text.push('가족 연출　부모님은 고향에 살며 전화·택배·방문으로 연결된다. 엄마는 돌봄에서 선택을 믿는 방향으로, 아빠는 행동에서 말로도 애정을 전하는 방향으로 성장한다.')
-text.push(...part.map(a=>{let j=all.indexOf(a);return (j+1)+'컷 · '+a.title+(m===2?'  '+secs*j+'–'+secs*(j+1)+'초':'')+'\n'+(m?['공간이 보이는 전신 구도','눈높이 중경','사건 중심 근접 구도','표정 클로즈업','날개 동작 중심','옆모습 중경','정면 중경','여백 있는 전경'][a.k]+'. ':'')+a.scene+(panels[a.k]?.sub?'\n자막 초안 · '+panels[a.k].sub:'')+(panels[a.k]?.sfx?'\n효과음 · '+panels[a.k].sfx:'')+(m===2?' 시선을 먼저 옮긴 뒤 동작을 이어가고 마지막 반응을 잠시 유지한다.':'')+(a.line?'\n'+a.line:'')}))
+text.push(...part.map(a=>{let j=all.indexOf(a);return (j+1)+'컷 · '+a.title+(m===2?'  '+secs*j+'–'+secs*(j+1)+'초':'')+'\n'+(m?['공간이 보이는 전신 구도','눈높이 중경','사건 중심 근접 구도','표정 클로즈업','날개 동작 중심','옆모습 중경','정면 중경','여백 있는 전경'][a.k<8?a.k:1]+'. ':'')+a.scene+(panels[a.k]?.sub?'\n자막 초안 · '+panels[a.k].sub:'')+(panels[a.k]?.sfx?'\n효과음 · '+panels[a.k].sfx:'')+(m===2?' 시선을 먼저 옮긴 뒤 동작을 이어가고 마지막 반응을 잠시 유지한다.':'')+(a.line?'\n'+a.line:'')}))
 return text.join('\n\n')}
 function output(){
+ for(let id of ['plus','addPanel','addResult'])$(id).disabled=!ids.length||+val('count')>=maxCuts
 $('out').value=render();$('out').placeholder=ids.length?'소재를 입력해 주세요.':'등장인물을 선택해 주세요.'
 $('size').textContent=val('count')+'컷 · '+val('count')*val('seconds')+'초'
 for(let x of ['copy','export','save','jump','sendProject'])$(x).disabled=!$('out').value
@@ -116,12 +117,12 @@ $('edits').innerHTML=ids.length?story().map((a,j)=>'<article><b>'+(j+1)+'컷 · 
 }
 $('edits').oninput=e=>{let {k,f}=e.target.dataset;(over[k]??={})[f]=e.target.value;output()}
 function select(a){names.forEach((_,i)=>$('c'+i).checked=a.includes(i));refresh()}
-function sample(i){restoreExtras();
+function sample(i){sequence=null;previousCount=4;restoreExtras();
 over={};cut=0;names.forEach((_,j)=>{$('e'+j).value='자동 표정';$('m'+j).value='자동 행동'})
 $('idea').value=['청새의 첫 빨래, 흰 티가 분홍색이 됐다','첫 자취방에 부모님이 방문한 날','청새가 첫 월급으로 부모님께 드린 선물'][i]
 $('place').value=['301호 세탁실','청새의 자취방','고향집 거실'][i];$('brand').selectedIndex=0;$('product').value='';$('count').value='4';select(i?[0,5,6]:[0,1])}
 names.forEach((_,i)=>{for(let a of ['e','m'])$(a+i).oninput=refresh;$('c'+i).onchange=refresh})
-fields.forEach(k=>$(k).oninput=()=>{if(k==='brand')$('product').value='';if(k==='brand'||k==='product')fillProduct();refresh()})
+fields.forEach(k=>$(k).oninput=()=>{if(k==='count'){changeCount(+val(k));return}if(k==='brand')$('product').value='';if(k==='brand'||k==='product')fillProduct();refresh()})
 Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>{tab=i;output()})
 $('friends').onclick=()=>select([0,1,2,3,4]);$('family').onclick=()=>select([0,5,6]);$('clear').onclick=()=>select([])
 ;['wash','visit','gift'].forEach((x,i)=>$(x).onclick=()=>{if(!(Object.keys(over).length||Object.keys(panels).length||customPost!=null)||confirm('수정한 컷을 예시로 바꿀까요?'))sample(i)})
@@ -132,7 +133,7 @@ function download(n,data,type='text/plain'){let a=document.createElement('a');a.
 $('export').onclick=()=>download('301호_제작안.txt','\ufeff'+[0,1,2].map(i=>render(i,0)).concat(val('caption')).join('\n\n━━━━━━━━━━━━\n\n'))
 const key='sns301:'+location.pathname.replace(/index[.]html$/,'')+':v1';let saved=[]
 try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
-function current(){return {extra:extras(),ids,tab,cut,over,values:Object.fromEntries([...fields,...names.flatMap((_,i)=>['e'+i,'m'+i])].map(k=>[k,val(k)])),date:new Date().toLocaleString('ko-KR')}}
+function current(){return {sequence:activeOrder().slice(),extra:extras(),ids,tab,cut,over,values:Object.fromEntries([...fields,...names.flatMap((_,i)=>['e'+i,'m'+i])].map(k=>[k,val(k)])),date:new Date().toLocaleString('ko-KR')}}
 function library(){cal();
 $('total').textContent=saved.length+'건'
 $('list').innerHTML=saved.map((a,i)=>'<div class="item row"><span>'+esc(a.values.idea)+'<br><small>'+esc(a.date)+' · '+esc(a.extra?.phase||'기획')+' '+esc(a.extra?.due||'')+'</small></span><button data-load="'+i+'">열기</button><button data-del="'+i+'">삭제</button></div>').join('')
@@ -145,24 +146,24 @@ $('backup').onclick=()=>download('301호_보관함.json',JSON.stringify(saved),'
 $('restore').onclick=()=>$('file').click()
 function validExtras(x){
  if(x==null)return true
- return typeof x==='object'&&[x.info,x.benefit,x.due,x.phase,x.customPost??''].every(s=>typeof s==='string')&&x.panels&&typeof x.panels==='object'&&Object.entries(x.panels).every(([k,p])=>/^[0-7]$/.test(k)&&p&&typeof p==='object'&&Object.entries(p).every(([f,v])=>f==='star'?Number.isInteger(v)&&v>=0&&v<7:typeof v==='string'&&(['frame','side','sub','sfx'].includes(f)||f==='image'&&v.startsWith('data:image/jpeg;base64,'))))
+ return typeof x==='object'&&[x.info,x.benefit,x.due,x.phase,x.customPost??''].every(s=>typeof s==='string')&&x.panels&&typeof x.panels==='object'&&Object.entries(x.panels).every(([k,p])=>keyOK(k)&&p&&typeof p==='object'&&Object.entries(p).every(([f,v])=>f==='star'?Number.isInteger(v)&&v>=0&&v<7:typeof v==='string'&&(['frame','side','sub','sfx'].includes(f)||f==='image'&&v.startsWith('data:image/jpeg;base64,'))))
 }
 function validProject(t){
   return t && validExtras(t.extra) && Array.isArray(t.ids) && t.ids.length>0 &&
     t.ids.every(i=>Number.isInteger(i)&&i>=0&&i<names.length) &&
     [0,1,2].includes(t.tab) && Number.isInteger(t.cut) && t.cut>=0 &&
     t.values && Object.keys(current().values).every(k=>typeof t.values[k]==='string') &&
-    ['1','4','6','8'].includes(t.values.count) && t.cut<=Number(t.values.count) &&
+    Object.hasOwn(order,t.values.count) && (t.sequence==null||(Array.isArray(t.sequence)&&t.sequence.length===+t.values.count&&new Set(t.sequence).size===t.sequence.length&&t.sequence.every(k=>Number.isInteger(k)&&keyOK(k)))) && t.cut<=Number(t.values.count) &&
     ['ratio','count','seconds','brand'].every(k=>Array.from($(k).options).some(o=>o.value===t.values[k])) &&
     t.over && typeof t.over==='object' && !Array.isArray(t.over) &&
-    Object.entries(t.over).every(([k,v])=>/^[0-7]$/.test(k)&&v&&typeof v==='object'&&
+    Object.entries(t.over).every(([k,v])=>keyOK(k)&&v&&typeof v==='object'&&
       Object.entries(v).every(([field,value])=>['scene','line'].includes(field)&&typeof value==='string'))
 }
 function openProject(t){
   if(!validProject(t)) throw Error('Invalid project')
   const a=structuredClone(t)
   for(const k of Object.keys(current().values)) $(k).value=a.values[k]
-  restoreExtras(a.extra);tab=a.tab;cut=a.cut;over=a.over;select(a.ids);$('due').onchange()
+  previousCount=+a.values.count;sequence=a.sequence??null;restoreExtras(a.extra);tab=a.tab;cut=a.cut;over=a.over;select(a.ids);$('due').onchange()
   $('library').open=false
   toast('작업을 불러왔습니다')
 }
@@ -298,7 +299,7 @@ $('apply').onclick=()=>{
  try{let a=JSON.parse(val('answer').trim().replace(/^```(?:json)?/i,'').replace(/```$/,''))
  if(!ids.length||!val('idea').trim()||!Array.isArray(a)||a.length!==+val('count')||!a.every(x=>typeof x?.scene==='string'&&x.scene.trim()&&typeof x.line==='string'))throw Error()
  if(Object.keys(over).length&&!confirm('현재 장면과 대사를 교체할까요?'))return
- over={};a.forEach(({scene,line},j)=>over[order[val('count')][j]]={scene,line});pick=0;refresh();$('feedback').textContent='대본을 적용했습니다';$('board').scrollIntoView()
+ over={};a.forEach(({scene,line},j)=>over[activeOrder()[j]]={scene,line});pick=0;refresh();$('feedback').textContent='대본을 적용했습니다';$('board').scrollIntoView()
  }catch{$('feedback').textContent='소재와 인물을 확인하고 scene, line이 있는 '+val('count')+'컷 JSON 배열을 넣어 주세요.'}
 }
 function social(){
@@ -393,6 +394,7 @@ function studio(){
  let list=story();if(pick>=list.length)pick=0
  let a=list[pick],p=panels[a.k]||{}
  $('strip').innerHTML=list.map((x,j)=>'<button data-j="'+j+'" class="'+(pick===j?'on':'')+'"><canvas id="mini'+j+'"></canvas>'+(j+1)+' · '+x.title+'</button>').join('')
+ keepInView('strip',pick)
  $('focusTitle').textContent=(pick+1)+'컷 · '+a.title
  $('star').innerHTML=ids.map(i=>'<option value="'+i+'">'+names[i]+'</option>').join('')
  $('star').value=lead(a,pick)
@@ -402,7 +404,7 @@ function studio(){
  redraw()
 }
 names.forEach((_,i)=>loadSheet(i))
-$('strip').onclick=e=>{let b=e.target.closest('button');if(b){pick=+b.dataset.j;studio()}}
+$('strip').onclick=e=>{let b=e.target.closest('button');if(b){pick=+b.dataset.j;cut=pick+1;output()}}
 for(let f of [...overlay,'star','bubble','direction'])$(f).oninput=()=>{
  let k=story()[pick].k
  if(f==='bubble'||f==='direction'){
@@ -426,12 +428,79 @@ $('noArt').onclick=()=>{delete panels[story()[pick].k].image;studio()}
 function canvasFile(c,n){c.toBlob(blob=>{if(blob)download(n+'.png',blob,'image/png')})}
 $('png').onclick=()=>canvasFile($('preview'),'SNS301-cut-'+(pick+1))
 $('sheet').onclick=()=>{
- let list=story(),c=document.createElement('canvas'),g=c.getContext('2d'),h=Math.round($('preview').height/2)+72
- c.width=list.length===1?580:1140;c.height=Math.ceil(list.length/2)*h+20;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)
- list.forEach((a,j)=>{let v=document.createElement('canvas'),x=20+560*(j%2),y=20+h*Math.floor(j/2);draw(v,a,j,540);g.drawImage(v,x,y);g.font='bold 20px sans-serif';g.fillStyle='#173b40';g.fillText((j+1)+' · '+a.scene,x,y+v.height+30,535)})
+ let list=story(),c=document.createElement('canvas'),g=c.getContext('2d'),w=Math.min(540,Math.floor((Math.min(13000,14800000/1140)/Math.ceil(list.length/2)-72)*1080/$('preview').height)),h=Math.round($('preview').height*w/1080)+72
+ c.width=list.length===1?w+40:2*w+60;c.height=Math.ceil(list.length/2)*h+20;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height)
+ list.forEach((a,j)=>{let v=document.createElement('canvas'),x=20+(w+20)*(j%2),y=20+h*Math.floor(j/2);draw(v,a,j,w);g.drawImage(v,x,y);g.font='bold 20px sans-serif';g.fillStyle='#173b40';g.fillText((j+1)+' · '+a.scene,x,y+v.height+30,w-5)})
  canvasFile(c,'SNS301-board')
 }
 
 for(let [btn,dest] of [['toBoard','board'],['toPost','caption'],['toCal','month']])$(btn).onclick=()=>$(dest).scrollIntoView({block:'center'})
+const maxCuts=30
+for(let n=1;n<=maxCuts;n++){
+ if(!order[n])order[n]=n<4?(n===2?[0,7]:[0,2,7]):n===5?[0,2,4,6,7]:n===7?[0,1,2,3,4,6,7]:[0,1,2,3,4,5,...Array.from({length:n-8},(_,i)=>8+i),6,7]
+}
+let sequence=null,previousCount=4
+function activeOrder(){return sequence??order[val('count')]}
+function keyOK(k){return /^(0|[1-9]\d?)$/.test(k)&&Number(k)<maxCuts+8}
+function changeCount(n,append=false){
+ const old=sequence??order[previousCount]
+ if(n<1||n>maxCuts)return
+ const keep=append||sequence||Object.keys(over).length||Object.keys(panels).length
+ if(keep&&n<old.length&&!confirm('끝에서 '+(old.length-n)+'컷을 삭제할까요? 해당 컷의 그림과 대사도 삭제됩니다.')){$('count').value=String(old.length);return}
+ if(keep){
+   sequence=old.slice(0,n)
+   if(old.length===1&&n>1&&ids.length){
+     $('count').value='1'
+     const a=story()[0];over[a.k]={scene:a.scene,line:a.line}
+   }
+   for(let k of old.slice(n)){delete panels[k];delete over[k]}
+   while(sequence.length<n){
+     let k=8
+     while(sequence.includes(k))k++
+     sequence.push(k)
+     over[k]={scene:'',line:''}
+   }
+ }
+ $('count').value=String(n)
+ previousCount=n
+ pick=append?n-1:Math.min(pick,n-1)
+ cut=append?n:0
+ refresh()
+ if(append){
+   $('board').scrollIntoView({block:'start'})
+   $('direction').focus({preventScroll:true})
+   toast(n+'컷을 추가했습니다. 장면과 대사를 입력하세요.')
+ }
+}
+for(const id of ['plus','addPanel','addResult'])$(id).onclick=()=>changeCount(+val('count')+1,true)
+function keepInView(id,j){
+ const bar=$(id),item=bar.children[j]
+ if(!item)return
+ const left=item.offsetLeft-bar.offsetLeft
+ if(left<bar.scrollLeft||left+item.offsetWidth>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=Math.max(0,left-bar.clientWidth/2+item.offsetWidth/2)
+}
+
 library();sample(0)
+
+document.querySelector('.switcher [aria-current]').onclick=e=>{e.preventDefault();window.scrollTo(0,0)}
+function switchPage(key,read,restore){
+ const name='sns301-tab-'+key
+ document.getElementById('away').onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey)return
+   try{sessionStorage.setItem(name,JSON.stringify(read()))}
+   catch{e.preventDefault();window.open(e.currentTarget.href,'_blank','noopener')}
+ }
+ try{
+   const draft=sessionStorage.getItem(name)
+   if(draft){sessionStorage.removeItem(name);restore(JSON.parse(draft))}
+ }catch{}
+}
+
+switchPage('studio',()=>({...current(),pick,typed:val('answer')}),t=>{
+ const none=!t.ids.length
+ if(none)t.ids=[0]
+ openProject(t)
+ if(none)select([])
+ pick=t.pick||0;$('answer').value=t.typed||'';studio()
+})
 </script></html>

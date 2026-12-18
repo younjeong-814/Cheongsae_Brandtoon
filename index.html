@@ -2,14 +2,33 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#243845;background:#f6f6f0;font:15px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1210px;margin:auto;padding:25px 3% 80px}header,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.spread{justify-content:space-between}header{margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1.6px}h2{font-size:19px;letter-spacing:-.7px}b,.num{color:#10695c}.num{font-size:13px;margin-right:9px}small,.hint{color:#576973;font-size:13px}section,details{background:white;border-radius:18px;padding:21px;border:1px solid #dde3df;margin-bottom:16px}button,input,textarea,select{font:inherit;border:1px solid #d5deda;border-radius:9px;padding:9px 11px;color:inherit;background:white;max-width:100%}button{cursor:pointer;font-weight:bold;font-size:14px}button:hover{border-color:#168371;background:#ecfaf6;color:#165e53}button:disabled{opacity:.5;cursor:default}.primary,button.on{background:#126658;color:white;border-color:#126658}button.primary:hover,button.on:hover{background:#194a45;color:white}input:not([type=checkbox]),textarea,select{width:100%;margin-top:4px;min-width:0}textarea{display:block;resize:vertical}input[type=checkbox]{accent-color:#116759;width:16px;height:16px;vertical-align:middle}label{display:block;font-size:14px;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:16px;align-items:start}#cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:14px 0}#cards label{text-align:center;border:1px solid #dce2e4;border-radius:13px;padding:9px 4px;cursor:pointer}#cards label:has(:checked){border-color:#138373;box-shadow:0 0 0 1px #138373;background:#eaf7f3}.face{overflow:hidden;width:82px;max-width:100%;aspect-ratio:1;margin:auto auto 4px;border-radius:15px}.face img{width:300%;height:100%;object-fit:fill;mix-blend-mode:normal}nav{margin:15px 0}nav button{flex:1;white-space:nowrap}.block{margin-top:14px}#out{background:#f7faf9;font-size:14px;line-height:1.8;height:470px;margin:12px 0}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#173a37;color:white;padding:10px 20px;border-radius:20px;z-index:3}#toast:empty{display:none}summary{font-weight:bold;cursor:pointer}.item{padding:12px 0;border-bottom:1px solid #e2e9e5;overflow-wrap:anywhere}.item span{flex:1;min-width:100px}#cuts{display:flex;gap:5px;overflow:auto;padding:4px 0}#cuts button{flex-shrink:0;padding:6px 10px}#refs{overflow-wrap:anywhere}#size{font-size:13px;background:#fff0c9;padding:4px 9px;border-radius:9px}
 @media(max-width:900px){#cards{grid-template-columns:repeat(4,1fr)}.work{grid-template-columns:1fr}#out{height:350px}}@media(max-width:520px){section,details{padding:14px}#cards{grid-template-columns:repeat(3,1fr)}nav button{padding:8px 5px;font-size:13px}button{font-size:13px}.grid{gap:8px}}
-#strip{display:flex;gap:10px;overflow:auto;margin:14px 0}#strip button{padding:5px;min-width:106px;max-width:132px;flex:1}#strip canvas{width:100%;height:105px;display:block;object-fit:contain}#preview{width:100%;max-height:540px;object-fit:contain;display:block;background:#fafafa;border-radius:12px}#board .work{margin:0;gap:22px}#calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:10px 0}#calendar button{padding:6px 0;font-size:13px}#agenda{max-height:240px;overflow:auto}#catalog button{margin-right:4px}#board label{margin-top:6px}.work>*,.endgrid>*{min-width:0}#feedback{color:#146a56}#board{scroll-margin:15px}@media(max-width:800px){.endgrid{grid-template-columns:1fr}}.switcher{display:grid;grid-template-columns:1fr 1fr;position:sticky;top:6px;z-index:5;gap:5px;margin:0 auto 22px;padding:5px;background:#e2ebe6;border:1px solid #c6dcd4;border-radius:16px;box-shadow:0 4px 14px #183b3012}.switcher a{text-align:center;text-decoration:none;letter-spacing:-.04em;font-weight:700;color:#214e46;padding:13px 3px;border-radius:12px;font-size:clamp(15px,2vw,19px)}.switcher a:hover{background:#fff}.switcher a[aria-current]{background:#106658;color:white;cursor:default}html{scroll-padding-top:92px}#cuts,#strip{position:relative}#cuts{flex-wrap:wrap}#direction{scroll-margin-top:95px}#board{scroll-margin-top:0}.countRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.countRow button{flex:1}#strip{scrollbar-width:thin}.epOne{background:#f1f8f5;padding:16px}.epOne h2{font-size:17px}.epOne a{color:#116759}#epPicks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}#epPicks button{text-align:left;white-space:normal;padding:10px}#epPicks span{display:block;font-size:12px;font-weight:400}#epDetails p{padding-top:8px;overflow-wrap:anywhere}.epOne button.on{background:#106658;color:white}.epOne button{font-size:13px}@media(max-width:900px){.cutEditor{order:-1}}.cutEditor textarea{line-height:1.6;resize:vertical}.cutEditor b{color:#106658;font-size:17px}</style>
+#strip{display:flex;gap:10px;overflow:auto;margin:14px 0}#strip button{padding:5px;min-width:106px;max-width:132px;flex:1}#strip canvas{width:100%;height:105px;display:block;object-fit:contain}#preview{width:100%;max-height:540px;object-fit:contain;display:block;background:#fafafa;border-radius:12px}#board .work{margin:0;gap:22px}#calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin:10px 0}#calendar button{padding:6px 0;font-size:13px}#agenda{max-height:240px;overflow:auto}#catalog button{margin-right:4px}#board label{margin-top:6px}.work>*,.endgrid>*{min-width:0}#feedback{color:#146a56}#board{scroll-margin:15px}@media(max-width:800px){.endgrid{grid-template-columns:1fr}}.switcher{display:grid;grid-template-columns:1fr 1fr;position:sticky;top:6px;z-index:5;gap:5px;margin:0 auto 22px;padding:5px;background:#e2ebe6;border:1px solid #c6dcd4;border-radius:16px;box-shadow:0 4px 14px #183b3012}.switcher a{text-align:center;text-decoration:none;letter-spacing:-.04em;font-weight:700;color:#214e46;padding:13px 3px;border-radius:12px;font-size:clamp(15px,2vw,19px)}.switcher a:hover{background:#fff}.switcher a[aria-current]{background:#106658;color:white;cursor:default}html{scroll-padding-top:92px}#cuts,#strip{position:relative}#cuts{flex-wrap:wrap}#direction{scroll-margin-top:95px}#board{scroll-margin-top:0}.countRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.countRow button{flex:1}#strip{scrollbar-width:thin}.epOne{background:#f1f8f5;padding:16px}.epOne h2{font-size:17px}.epOne a{color:#116759}#epPicks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}#epPicks button{text-align:left;white-space:normal;padding:10px}#epPicks span{display:block;font-size:12px;font-weight:400}#epDetails p{padding-top:8px;overflow-wrap:anywhere}.epOne button.on{background:#106658;color:white}.epOne button{font-size:13px}@media(max-width:900px){.cutEditor{order:-1}}.cutEditor textarea{line-height:1.6;resize:vertical}.cutEditor b{color:#106658;font-size:17px}
+#seasonTabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:14px 0 10px}
+#seasonTabs button{padding:9px 0;white-space:nowrap}
+#seasonPanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;align-items:center;gap:14px;background:#f0f7f4;padding:16px;border-radius:12px}
+#seasonName{font-size:17px;color:#105c4e}
+#seasonTheme{font-size:14px;color:#526863}
+#seasonPanel select{width:100%;display:block;text-overflow:ellipsis}
+#loadEpisode{align-self:end}
+#samples{padding:11px 0 0;margin:12px 0 0;border:none;border-top:1px solid #dee7e3;border-radius:0;background:transparent;box-shadow:none}
+@media(max-width:960px){#seasonTabs{grid-template-columns:repeat(6,minmax(0,1fr))}#seasonPanel{grid-template-columns:minmax(0,1fr) auto}#seasonPanel>div{grid-column:1/-1}}
+@media(max-width:600px){#seasonTabs{grid-template-columns:repeat(4,minmax(0,1fr))}#seasonPanel{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}#seasonPanel select{font-size:14px}}
+</style>
 <main><nav class="switcher" aria-label="청춘생활 메뉴"><a href="./index.html" aria-current="page">콘텐츠 작업실</a><a href="./prompts.html" id="away">고정 프롬프트</a></nav><header><div><b>청춘생활　 /　 청춘빌라 301호</b><h1>콘텐츠 작업실</h1></div><div class="row"><button id="open">보관함</button><button id="save" class="primary">보관함에 저장</button></div></header>
 <section><div class="row spread"><h2>다른 컴퓨터에서 이어서 편집</h2><div class="row"><button id="sendProject" class="primary">작업 파일 저장</button><button id="loadProject">작업 파일 열기</button><input id="projectFile" type="file" hidden accept=".json"></div></div><p class="hint block">현재 설정과 컷별 장면·대사를 JSON으로 저장합니다. 다른 컴퓨터에서 이 파일을 열고, 수정 후 다시 저장하세요. 자동 동기화되지 않습니다.</p></section>
 <details id="library"><summary>내 보관함 <b id="total"></b></summary><p class="hint">이 브라우저에만 저장됩니다. 다른 기기에서 쓰거나 장기 보관하려면 JSON 파일로 백업하세요.</p><div id="list"></div><div class="row block"><button id="backup">전체 백업</button><button id="restore">백업 불러오기</button><input hidden type="file" id="file" accept=".json"></div></details>
+<section id="series">
+<div class="row spread"><h2>시즌별 에피소드</h2><small>시즌 제목과 주제는 기획안 기준이며 변경될 수 있어요.</small></div>
+<div id="seasonTabs" role="tablist" aria-label="시즌 선택"></div>
+<div id="seasonPanel" role="tabpanel">
+<div aria-live="polite"><b id="seasonName"></b><div id="seasonTheme"></div></div>
+<label>회차 선택<select id="episode"></select></label>
+<button class="primary" id="loadEpisode">회차 불러오기</button>
+</div>
+<details id="samples"><summary>예시 불러오기</summary><div class="row block"><button id="wash">첫 빨래</button><button id="visit">부모님 방문</button><button id="gift">첫 월급</button></div></details>
+</section>
 <section><div class="row spread"><h2><span class="num">01</span>등장인물</h2><div class="row"><button id="friends">친구 5명</button><button id="family">청새 가족</button><button id="clear">선택 해제</button><button class="primary" id="clearZip" disabled>투명 PNG ZIP</button><button id="zip">원화 ZIP 받기</button></div></div><div id="cards"></div><p id="refs" class="hint"></p></section>
 <nav class="row"><button id="toBoard">컷 편집</button><button id="toPost">게시글</button><button id="toCal">캘린더</button></nav><div class="work"><div><section><h2><span class="num">02</span>에피소드 설정</h2>
-<div class="row block"><small>예시 불러오기</small><button id="wash">첫 빨래</button><button id="visit">부모님 방문</button><button id="gift">첫 월급</button></div>
-<div class="row block" id="seoulSeries"><b>청새의 첫 서울 상경</b><small>각 8컷</small></div>
 <label class="block">소재 또는 장면<textarea id="idea" rows="3" placeholder="예: 청새가 첫 월급으로 부모님께 선물을 드린다"></textarea></label>
 <div class="countRow"><button class="primary" id="plus">＋ 한 컷 추가</button><small>1~30컷 · 마지막에 빈 컷 추가</small></div><div class="grid block">
 <label>배경<input id="place" list="places" placeholder="직접 입력 가능"><datalist id="places"></datalist></label><label>규격<select id="ratio"><option>인스타툰 4:5</option><option>릴스·쇼츠 9:16</option><option>유튜브 16:9</option><option>정사각형 1:1</option></select></label>
@@ -121,7 +140,7 @@ if(cut>+val('count'))cut=0
 output()
 }
 function select(a){names.forEach((_,i)=>$('c'+i).checked=a.includes(i));refresh()}
-function sample(i){sequence=null;previousCount=4;restoreExtras();
+function sample(i){episodeIndex=-1; $('samples').open=false;sequence=null;previousCount=4;restoreExtras();
 over={};cut=0;names.forEach((_,j)=>{$('e'+j).value='자동 표정';$('m'+j).value='자동 행동'})
 $('idea').value=['청새의 첫 빨래, 흰 티가 분홍색이 됐다','첫 자취방에 부모님이 방문한 날','청새가 첫 월급으로 부모님께 드린 선물'][i]
 $('place').value=['301호 세탁실','청새의 자취방','고향집 거실'][i];$('brand').selectedIndex=0;$('product').value='';$('count').value='4';select(i?[0,5,6]:[0,1])}
@@ -137,12 +156,13 @@ function download(n,data,type='text/plain'){let a=document.createElement('a');a.
 $('export').onclick=()=>download('301호_제작안.txt','\ufeff'+[0,1,2].map(i=>render(i,0)).concat(val('caption')).join('\n\n━━━━━━━━━━━━\n\n'))
 const key='sns301:'+location.pathname.replace(/index[.]html$/,'')+':v1';let saved=[]
 try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
-function current(){return {sequence:activeOrder().slice(),extra:extras(),ids,tab,cut,over,values:Object.fromEntries([...fields,...names.flatMap((_,i)=>['e'+i,'m'+i])].map(k=>[k,val(k)])),date:new Date().toLocaleString('ko-KR')}}
+let episodeIndex=-1
+function current(){return {episodeIndex,sequence:activeOrder().slice(),extra:extras(),ids,tab,cut,over,values:Object.fromEntries([...fields,...names.flatMap((_,i)=>['e'+i,'m'+i])].map(k=>[k,val(k)])),date:new Date().toLocaleString('ko-KR')}}
 function library(){cal();
 $('total').textContent=saved.length+'건'
 $('list').innerHTML=saved.map((a,i)=>'<div class="item row"><span>'+esc(a.values.idea)+'<br><small>'+esc(a.date)+' · '+esc(a.extra?.phase||'기획')+' '+esc(a.extra?.due||'')+'</small></span><button data-load="'+i+'">열기</button><button data-del="'+i+'">삭제</button></div>').join('')
 }
-function persist(){library();try{localStorage.setItem(key,JSON.stringify(saved));toast('보관함에 반영했습니다')}catch{toast('브라우저 저장 실패 · 이 창을 닫기 전에 전체 백업을 받아 주세요.')}}
+function persist(){library();refreshEpisodes();try{localStorage.setItem(key,JSON.stringify(saved));toast('보관함에 반영했습니다')}catch{toast('브라우저 저장 실패 · 이 창을 닫기 전에 전체 백업을 받아 주세요.')}}
 $('open').onclick=()=>{$('library').open=true;$('library').scrollIntoView()}
 $('save').onclick=()=>{saved.unshift(portableProject().project);persist()}
 $('list').onclick=e=>{let {load,del}=e.target.dataset;if(load!=null){openProject(saved[load])}else if(del!=null&&confirm('이 작업을 삭제할까요?')){saved.splice(del,1);persist()}}
@@ -166,6 +186,8 @@ function validProject(t){
 function openProject(t){
   if(!validProject(t)) throw Error('Invalid project')
   const a=structuredClone(t)
+  episodeIndex=episodeOf(a)
+  if(episodeIndex>=0)showSeason(0)
   for(const k of Object.keys(current().values)) $(k).value=a.values[k]
   previousCount=+a.values.count;sequence=a.sequence??null;restoreExtras(a.extra);tab=a.tab;cut=a.cut;pick=Math.max(0,cut-1);over=a.over;select(a.ids);$('due').onchange()
   $('library').open=false
@@ -551,6 +573,7 @@ const seoulEpisodes=[
 ]]]
 function loadSeoul(i){
  if(!confirm('서울 상경 편을 열면 현재 작업이 바뀝니다. 저장하지 않은 변경 사항을 교체할까요?'))return
+ episodeIndex=i
  const [title,place,cast,rows]=seoulEpisodes[i]
  sequence=null;previousCount=8;restoreExtras();tab=0;cut=0;over={}
  names.forEach((_,j)=>{$('e'+j).value='자동 표정';$('m'+j).value='자동 행동'})
@@ -561,10 +584,70 @@ function loadSeoul(i){
  rows.forEach(([star,scene,line],k)=>{over[k]={scene,line};panels[k]={star}})
  select(cast)
 }
-seoulEpisodes.forEach(([title],i)=>{
- const b=document.createElement('button');b.textContent=title;b.onclick=()=>loadSeoul(i);$('seoulSeries').append(b)
+const seasons=[
+ ['서울에 왔습니다','상경과 셰어하우스 생활'],
+ ['취업만 하면 다 될 줄 알았다','취업 준비와 친구들과의 비교'],
+ ['신입사원 청새입니다','첫 직장과 첫 월급'],
+ ['회사는 학교가 아니었다','직장 내 관계와 갈등'],
+ ['오늘부터 진짜 혼자 산다','원룸 독립과 외로움'],
+ ['어느새 저도 선배네요','후배와 승진 경쟁'],
+ ['내 이름이 불렸다','첫 승진과 책임'],
+ ['첫 차에 누굴 태울까?','첫 차와 초보 운전'],
+ ['우리 오늘도 밥 먹을래?','연애와 생활 습관'],
+ ['다시, 함께 사는 법','결혼과 살림 분담'],
+ ['엄마도 처음이었다','출산과 육아'],
+ ['다시 만난 301호','친구들과의 재회']
+]
+let browsing=0
+function episodeOf(t){
+ if(Number.isInteger(t.episodeIndex)&&seoulEpisodes[t.episodeIndex])return t.episodeIndex
+ return seoulEpisodes.findIndex(([title])=>t.values.idea.startsWith('청새의 첫 서울 상경 '+title.split(' · ')[0]))
+}
+function refreshEpisodes(){
+ const menu=$('episode')
+ menu.replaceChildren()
+ if(!browsing){
+   const originals=document.createElement('optgroup'),copies=document.createElement('optgroup')
+   originals.label='시즌 1 · 기본 회차';copies.label='내 보관함 · 이 브라우저'
+   seoulEpisodes.forEach(([title],i)=>originals.append(new Option(title,'ep'+i)))
+   saved.forEach((t,i)=>{
+     const n=episodeOf(t)
+     if(n>=0)copies.append(new Option((n+1)+'화 · '+t.date+' · '+t.values.idea,'saved'+i))
+   })
+   menu.append(originals)
+   if(copies.children.length)menu.append(copies)
+   menu.value='ep'+Math.max(0,episodeIndex)
+ }else menu.add(new Option('아직 등록된 회차가 없습니다',''))
+ menu.disabled=$('loadEpisode').disabled=browsing!==0
+}
+function showSeason(i){
+ browsing=i
+ Array.from($('seasonTabs').children).forEach((b,j)=>{
+   b.classList.toggle('on',i===j);b.tabIndex=i===j?0:-1;b.setAttribute('aria-selected',String(i===j))
+ })
+ $('seasonPanel').setAttribute('aria-labelledby','season'+i)
+ $('seasonName').textContent=seasons[i][0]
+ $('seasonTheme').textContent=seasons[i][1]
+ refreshEpisodes()
+}
+seasons.forEach((_,i)=>{
+ const b=document.createElement('button')
+ b.id='season'+i;b.textContent='시즌 '+(i+1);b.setAttribute('role','tab');b.setAttribute('aria-controls','seasonPanel')
+ b.onclick=()=>showSeason(i)
+ b.onkeydown=e=>{
+   const n=seasons.length,j={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key]
+   if(Number.isInteger(j)){e.preventDefault();showSeason(j);$('season'+j).focus()}
+ }
+ $('seasonTabs').append(b)
 })
-library();sample(0)
+$('loadEpisode').onclick=()=>{
+ const v=val('episode')
+ if(v.startsWith('ep'))loadSeoul(Number(v.slice(2)))
+ else if(v.startsWith('saved')&&confirm('보관함의 회차를 열까요? 저장하지 않은 수정 내용은 사라집니다.')){
+   openProject(saved[Number(v.slice(5))]);$('episode').value=v
+ }
+}
+library();sample(0);showSeason(0)
 
 document.querySelector('.switcher [aria-current]').onclick=e=>{e.preventDefault();window.scrollTo(0,0)}
 function switchPage(key,read,restore){

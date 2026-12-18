@@ -9,6 +9,7 @@
 <section><div class="row spread"><h2><span class="num">01</span>등장인물</h2><div class="row"><button id="friends">친구 5명</button><button id="family">청새 가족</button><button id="clear">선택 해제</button><button class="primary" id="clearZip" disabled>투명 PNG ZIP</button><button id="zip">원화 ZIP 받기</button></div></div><div id="cards"></div><p id="refs" class="hint"></p></section>
 <nav class="row"><button id="toBoard">콘티 편집</button><button id="toPost">게시글</button><button id="toCal">캘린더</button></nav><div class="work"><div><section><h2><span class="num">02</span>에피소드 설정</h2>
 <div class="row block"><small>예시 불러오기</small><button id="wash">첫 빨래</button><button id="visit">부모님 방문</button><button id="gift">첫 월급</button></div>
+<div class="row block" id="seoulSeries"><b>청새의 첫 서울 상경</b><small>각 8컷</small></div>
 <label class="block">소재 또는 장면<textarea id="idea" rows="3" placeholder="예: 청새가 첫 월급으로 부모님께 선물을 드린다"></textarea></label>
 <div class="countRow"><button class="primary" id="plus">＋ 한 컷 추가</button><small>1~30컷 · 마지막에 빈 컷 추가</small></div><div class="grid block">
 <label>배경<input id="place" list="places" placeholder="직접 입력 가능"><datalist id="places"></datalist></label><label>규격<select id="ratio"><option>인스타툰 4:5</option><option>릴스·쇼츠 9:16</option><option>유튜브 16:9</option><option>정사각형 1:1</option></select></label>
@@ -110,7 +111,7 @@ names.forEach((_,i)=>$('a'+i).hidden=!ids.includes(i))
 $('refs').textContent=ids.length?'원화 '+ids.length+'장　'+ids.map(i=>d.birds[i][1]).join(' · '):'등장인물을 한 명 이상 선택하세요.'
 $('zip').disabled=!ids.length;$('zip').textContent='원화 ZIP 받기 ('+ids.length+')'
 $('product').disabled=val('brand')==='없음'
-$('products').innerHTML=opts(val('brand')==='청춘생활'?['세탁세제','섬유유연제','주방세제','얼룩제거제']:['차량 관리용품','다목적세정제','습식코팅제'])
+$('products').innerHTML=opts(val('brand')==='청춘생활'?['세탁세제','섬유유연제','주방세제','다목적세제','얼룩제거제']:['차량 관리용품','다목적세정제','습식코팅제'])
 if(cut>+val('count'))cut=0
 output()
 $('edits').innerHTML=ids.length?story().map((a,j)=>'<article><b>'+(j+1)+'컷 · '+a.title+'</b><textarea rows="3" aria-label="장면" data-k="'+a.k+'" data-f="scene">'+esc(a.scene)+'</textarea><textarea rows="2" aria-label="대사" data-k="'+a.k+'" data-f="line">'+esc(a.line)+'</textarea></article>').join(''):''
@@ -275,7 +276,7 @@ $('clearZip').onclick=()=>{
 const prod=()=>val('brand')==='없음'?'':[val('brand'),val('product').trim(),val('info').trim(),val('benefit').trim()].filter(Boolean).join(' · ')
 function products(){
  const group=catalog.filter(x=>x.brand===val('brand'))
- $('products').innerHTML=opts([...new Set([...(val('brand')==='청춘생활'?['세탁세제','섬유유연제','주방세제','얼룩제거제']:['차량 관리용품','다목적세정제','습식코팅제']),...group.map(x=>x.name)])])
+ $('products').innerHTML=opts([...new Set([...(val('brand')==='청춘생활'?['세탁세제','섬유유연제','주방세제','다목적세제','얼룩제거제']:['차량 관리용품','다목적세정제','습식코팅제']),...group.map(x=>x.name)])])
  $('catalog').innerHTML=group.map((x,i)=>'<button class="block" data-p="'+i+'">'+esc(x.name)+'</button>').join('')
  $('catalog').onclick=e=>{let x=group[e.target.dataset.p];if(x){$('product').value=x.name;fillProduct();refresh()}}
 }
@@ -480,6 +481,52 @@ function keepInView(id,j){
  if(left<bar.scrollLeft||left+item.offsetWidth>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=Math.max(0,left-bar.clientWidth/2+item.offsetWidth/2)
 }
 
+const seoulEpisodes=[
+['1화 · 서울 물가가 얼마나 비싼데','지방 고향집 거실, 첫 상경 전날 저녁',[0,5,6],[
+[0,'청새가 서울행 기차표와 이력서 파일을 펼친다. 열린 캐리어엔 면접용 셔츠 한 벌뿐이다.','청새 “서울 가서 취업 준비하려면… 셔츠 한 벌 더 챙길까?”'],
+[5,'엄마가 양 날개 가득 생활용품을 안고 들어온다. 청새가 캐리어를 슬쩍 뒤로 당긴다.','엄마 “서울 물가가 얼마나 비싼데. 집에 있는 건 가져가.”'],
+[5,'엄마가 청춘생활 주방세제를 수세미와 함께 지퍼백에 넣는다.','엄마 “설거지할 땐 이거 쓰고.”\n청새 “엄마, 나 설거지는 해 봤거든?”'],
+[0,'청새가 빨래 바구니 옆 청춘생활 섬유유연제를 먼저 집어 든다.','청새 “빨래할 땐 이거지? 우리 집 냄새 나는 거!”'],
+[5,'엄마가 웃으며 청춘생활 세탁세제를 집어 두 병의 라벨을 나란히 보여 준다.','엄마 “그건 섬유유연제고. 빨래할 땐 이 세탁세제.”\n청새 “…둘 다 가져갈게.”'],
+[6,'아빠가 청춘생활 다목적세제와 새 청소용 천을 별도 봉투에 담아 짐 옆에 놓는다.','아빠 “방에 짐 풀기 전에 책상부터 한번 닦아.”'],
+[0,'캐리어가 겨우 닫힌다. 청새가 손잡이를 당기다 두 발이 뜰 만큼 뒤로 기운다.','청새 “아빠, 나 서울까지 이거 어떻게 끌고 가?”'],
+[6,'아빠가 바퀴를 한 번 굴려 보고 손잡이에 노란 리본을 묶는다. 엄마가 매듭을 펴 준다.','아빠 “역까진 내가 끌지.”\n청새 (속마음) “그럼 역부터는 진짜 혼자네.”']
+]],
+['2화 · 다들 어디로 가는지 어떻게 알지?','고향역에서 서울역을 거쳐 청춘빌라 골목까지',[0],[
+[0,'고향역을 떠나는 기차 안. 청새가 노란 리본 달린 캐리어 옆에서 창밖으로 한참 날개를 흔든다.','청새 “다녀올게!”'],
+[0,'서울역 광장. 청새가 유리 빌딩 꼭대기를 올려다보다 뒤로 두 걸음 물러선다.','청새 “우와… 사진 한 장에 다 안 들어가!”'],
+[0,'지하철로 가는 길. 빵집 진열장과 떡볶이 가게 사이에서 고개가 바쁘게 오간다.','청새 “여긴 면접 끝나고, 저긴 합격하면… 아, 저긴 지금!”'],
+[0,'환승 통로에 인파가 밀려든다. 캐리어 바퀴가 자꾸 발에 걸린다. 청새가 날개를 몸에 바짝 붙인다.','청새 (속마음) “잠깐만… 숨 좀 쉬고 싶은데.”'],
+[0,'사람들을 따라 탄 지하철. 휴대폰 경로와 반대로 역 이름이 하나씩 지나간다.','청새 “어? 왜 갈수록 멀어져?”'],
+[0,'다음 역에 내려 승강장 벤치에 앉는다. 엄마에게 보낼 ‘잘 도착했어’를 쓰다가 지운다.','청새 (속마음) “집도 못 찾는데… 여기서 취업은 어떻게 하지?”'],
+[0,'노란 리본을 만지작대다 셰어하우스 단체방에 처음으로 메시지를 보낸다. 길 건너편 승강장 안내를 다시 살핀다.','청새 (메시지) “저… 반대로 탔어요.”\n보송이 (답장) “괜찮아! 다음 역 이름부터 같이 보자.”'],
+[0,'반대 방향 열차로 갈아타고 도착한 골목. 해가 저문 청춘빌라 301호 앞에서 초인종을 누르려는데 안쪽에서 발소리가 난다.','청새 (속마음) “첫인사… 뭐라고 하기로 했더라?”']
+]],
+['3화 · 한 자리 남겨 뒀어','청춘빌라 301호 셰어하우스 현관과 주방',[0,1,2,3,4],[
+[0,'문이 열리자 청새가 허리를 깊이 숙인다. 노란 리본 달린 캐리어가 혼자 현관 턱에 걸린다.','청새 “안녕하세요! 오늘부터 면접 보러 온… 아!”'],
+[1,'보송이가 웃으며 캐리어 앞바퀴를 들어 턱을 넘겨 준다.','보송이 “아까 길 알려 준 보송이야. 일단 짐부터 놓자.”'],
+[2,'야간 근무를 앞두고 소파에 누워 있던 뒹굴이가 한 박자 늦게 쿠션을 내민다.','뒹굴이 “난 뒹굴이… 인사는 앉아서 해도 되지?”'],
+[3,'알뜰이가 냉장고를 열고 비워 둔 칸을 가리킨다. 청새가 가방 속을 들여다본다.','알뜰이 “난 알뜰이야. 이 칸은 네 거야. 뭐 넣을 거 있어?”'],
+[0,'청새가 수세미와 주방세제가 든 지퍼백을 꺼내다 멈칫한다. 냉장고 문은 그대로 열려 있다.','청새 “먹을 건 없고… 먹고 나서 쓸 건 많은데.”'],
+[4,'반짝이가 웃으며 식탁 위 작은 조명을 켠다. 다섯 번째 자리에 따뜻한 밥 한 공기를 놓는다.','반짝이 “난 반짝이야. 여기 한 자리 남겨 뒀어.”'],
+[0,'청새가 네 친구 사이에 앉아 첫 숟갈을 뜬다. 굳어 있던 어깨가 내려간다.','청새 “그럼 오늘 설거지는 내가 할게!”\n뒹굴이 “합격…”'],
+[0,'식사 뒤 다섯 개의 그릇이 엎어진 건조대. 청새가 식탁 사진을 고향에 보낸다.','청새 (메시지) “엄마, 나 집에 잘 도착했어. 밥도 먹었어.”']
+]]]
+function loadSeoul(i){
+ if(!confirm('서울 상경 편을 열면 현재 작업이 바뀝니다. 저장하지 않은 변경 사항을 교체할까요?'))return
+ const [title,place,cast,rows]=seoulEpisodes[i]
+ sequence=null;previousCount=8;restoreExtras();tab=0;cut=0;over={}
+ names.forEach((_,j)=>{$('e'+j).value='자동 표정';$('m'+j).value='자동 행동'})
+ $('idea').value='청새의 첫 서울 상경 '+title
+ $('place').value=place;$('count').value='8'
+ $('brand').value=i===0?'청춘생활':'없음'
+ $('product').value=i===0?'세탁세제, 섬유유연제, 주방세제, 다목적세제':''
+ rows.forEach(([star,scene,line],k)=>{over[k]={scene,line};panels[k]={star}})
+ select(cast)
+}
+seoulEpisodes.forEach(([title],i)=>{
+ const b=document.createElement('button');b.textContent=title;b.onclick=()=>loadSeoul(i);$('seoulSeries').append(b)
+})
 library();sample(0)
 
 document.querySelector('.switcher [aria-current]').onclick=e=>{e.preventDefault();window.scrollTo(0,0)}
@@ -504,3 +551,4 @@ switchPage('studio',()=>({...current(),pick,typed:val('answer')}),t=>{
  pick=t.pick||0;$('answer').value=t.typed||'';studio()
 })
 </script></html>
+
